@@ -14,3 +14,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Generated case-study index is tracked (built by tools/build_case_study_index.py)
+!datasets_and_documentation/case_study_index.csv
