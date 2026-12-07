@@ -6,6 +6,17 @@ Each entry lists case studies **added**, existing documents **changed**, and **f
 
 ---
 
+## 2026-12-07
+
+### Added
+- `tools/build_case_study_index.py`: builds the case-study index from the category READMEs and fails if a category table and its folders disagree. Standard library only; run from the repository root.
+- `datasets_and_documentation/case_study_index.csv`: 137 case studies (131 complete, 6 in progress) with category, business question, status, path and SQL files. Tracked through a `.gitignore` exception.
+
+### Changed
+- README: repository structure and the `datasets_and_documentation` row link the index and the script.
+
+---
+
 ## 2026-11-23
 
 ### Changed
