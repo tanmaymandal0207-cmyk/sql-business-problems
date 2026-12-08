@@ -1,0 +1,41 @@
+# Checks that the case-study index matches the category READMEs and folders.
+# Fails if a category table and its folders disagree, or if
+# datasets_and_documentation/case_study_index.csv was not rebuilt after a change.
+name: Case-study index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "0*/**"
+      - "datasets_and_documentation/case_study_index.csv"
+      - "tools/build_case_study_index.py"
+  pull_request:
+    paths:
+      - "0*/**"
+      - "datasets_and_documentation/case_study_index.csv"
+      - "tools/build_case_study_index.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild index (fails on table/folder mismatch)
+        run: python tools/build_case_study_index.py
+
+      - name: Index is up to date
+        run: |
+          if ! git diff --exit-code -- datasets_and_documentation/case_study_index.csv; then
+            echo "::error::case_study_index.csv is out of date. Run 'python tools/build_case_study_index.py' and commit the result."
+            exit 1
+          fi
