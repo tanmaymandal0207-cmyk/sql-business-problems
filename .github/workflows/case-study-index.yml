@@ -10,11 +10,13 @@ on:
       - "0*/**"
       - "datasets_and_documentation/case_study_index.csv"
       - "tools/build_case_study_index.py"
+      - ".github/workflows/case-study-index.yml"
   pull_request:
     paths:
       - "0*/**"
       - "datasets_and_documentation/case_study_index.csv"
       - "tools/build_case_study_index.py"
+      - ".github/workflows/case-study-index.yml"
   workflow_dispatch:
 
 permissions:
