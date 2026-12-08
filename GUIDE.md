@@ -102,6 +102,10 @@ Findings are written only after validation passes. If a case study shows *Pendin
 3. Then run the late delivery case study. It adds a mapping table, medians and a decomposition.
 4. Compare your output with the figures in each README.
 
+**Path D — finding a case study by topic**
+
+Open [`case_study_index.csv`](datasets_and_documentation/case_study_index.csv) on GitHub, or in Excel or Google Sheets, and filter the `business_question` or `title` column (e.g. *churn*, *margin*, *inventory*). Each row gives the case study's folder in its `path` column.
+
 ## 5. Running the SQL in BigQuery
 
 ### 5.1 What you need
@@ -316,7 +320,7 @@ bq load --autodetect --skip_leading_rows=1 --source_format=CSV \
    - any identity the method relies on (for example, components adding up to the total)
 6. **Run both scripts** and confirm every check passes.
 7. **Write the README** using the ten-section structure. Findings come from the validated output only, and each recommendation refers to a finding.
-8. **Update the indexes**: the category `README.md` and the case study table in the root `README.md`.
+8. **Update the indexes**: the category `README.md` and the case study table in the root `README.md`. Then run `python tools/build_case_study_index.py` from the repository root and commit the regenerated [`case_study_index.csv`](datasets_and_documentation/case_study_index.csv). The *Case-study index* GitHub Actions check fails if the CSV is out of date or a category table and its folders disagree.
 9. If the case study reveals something new about the data, **update [`schema.md`](datasets_and_documentation/schema.md)**.
 
 ## 8. Glossary
