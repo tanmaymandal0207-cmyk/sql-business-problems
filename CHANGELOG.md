@@ -6,6 +6,16 @@ Each entry lists case studies **added**, existing documents **changed**, and **f
 
 ---
 
+## 2026-12-08
+
+### Added
+- GitHub Actions workflow `case-study-index.yml`: rebuilds the index on every change to a category folder and fails if the CSV is out of date or a category table and its folders disagree. Status badge in the README.
+
+### Changed
+- GUIDE: section 4 adds *Path D* (find a case study through the index); section 7 adds the index rebuild to the steps for a new case study.
+
+---
+
 ## 2026-12-07
 
 ### Added
